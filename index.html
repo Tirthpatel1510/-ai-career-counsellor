@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Compass | AI Career Counsellor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f8fa;
+  --surface: #fff;
+  --surface-soft: #f8faff;
+  --ink: #172033;
+  --muted: #667085;
+  --faint: #98a2b3;
+  --line: #e4e7ec;
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-soft: #eff6ff;
+  --green: #16805c;
+  --red: #b42318;
+  --red-soft: #fff4f2;
+  --shadow: 0 12px 34px rgba(16, 24, 40, .07);
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.5;
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid rgba(37, 99, 235, .24); outline-offset: 2px; }
+.container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.site-header {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,.94);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; }
+.brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 10px; background: var(--blue); color: #fff; font-size: 19px; font-weight: 700; }
+.brand-name { font-family: Manrope, Inter, sans-serif; font-weight: 800; letter-spacing: -.02em; }
+.brand-sub { display: block; color: var(--muted); font-size: 11px; font-weight: 500; margin-top: -3px; }
+.nav { display: flex; gap: 26px; }
+.nav a { color: var(--muted); font-size: 13px; text-decoration: none; }
+.nav a:hover { color: var(--blue); }
+.hero { padding: 72px 0 48px; text-align: center; }
+.badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1px solid #cfe0ff; border-radius: 999px; color: var(--blue-dark); background: var(--blue-soft); font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+.badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+h1 { max-width: 700px; margin: 18px auto 12px; font-family: Manrope, Inter, sans-serif; font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -.045em; }
+.hero p { max-width: 600px; margin: 0 auto; color: var(--muted); font-size: 17px; }
+.app-card { width: min(920px, 100%); margin: 0 auto 70px; padding: 34px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.setup-row { display: flex; justify-content: space-between; align-items: end; gap: 18px; padding: 0 0 26px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
+.setup-copy h2 { margin: 0 0 3px; font-size: 16px; }
+.setup-copy p, .helper { margin: 0; color: var(--muted); font-size: 13px; }
+.key-control { width: min(380px, 100%); }
+.input-wrap { position: relative; }
+input, textarea, select { width: 100%; border: 1px solid #d0d5dd; border-radius: 11px; background: #fff; color: var(--ink); }
+input, select { height: 44px; padding: 0 13px; }
+textarea { min-height: 142px; resize: vertical; padding: 14px; font-size: 15px; line-height: 1.6; }
+input::placeholder, textarea::placeholder { color: #98a2b3; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(37,99,235,.11); }
+.eye-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 5px 7px; border: 0; color: var(--muted); background: transparent; font-size: 11px; font-weight: 700; }
+.key-status { display: flex; align-items: center; gap: 7px; margin-top: 7px; color: var(--muted); font-size: 11px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #b8c0cc; }
+.dot.saved { background: var(--green); }
+.link-btn { padding: 0; border: 0; color: var(--blue); background: transparent; font-size: 11px; text-decoration: underline; }
+.form-section { margin-top: 30px; }
+.section-heading { margin-bottom: 14px; }
+.section-heading h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.02em; }
+.section-number { display: block; margin-bottom: 7px; color: var(--blue); font-size: 12px; font-weight: 700; }
+.persona-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.persona-option { position: relative; display: flex; align-items: flex-start; gap: 12px; min-height: 126px; padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: #fff; transition: border-color .2s, background .2s, transform .2s; }
+.persona-option:hover { border-color: #b8cdf8; transform: translateY(-1px); }
+.persona-option.checked { border-color: var(--blue); background: var(--blue-soft); }
+.persona-option input { flex: 0 0 auto; width: 17px; height: 17px; margin: 3px 0 0; accent-color: var(--blue); }
+.persona-icon { display: grid; place-items: center; flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; color: var(--blue-dark); background: #e9f1ff; font-size: 17px; }
+.p-name { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+.p-tag { margin-bottom: 5px; color: var(--blue-dark); font-size: 11px; font-weight: 600; }
+.p-desc { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.language-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.language-row label { font-weight: 600; font-size: 14px; }
+.language-row select { width: min(300px, 100%); }
+.btn-row { display: flex; justify-content: flex-end; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 21px; border: 0; border-radius: 10px; color: #fff; background: var(--blue); font-weight: 700; box-shadow: 0 4px 10px rgba(37,99,235,.16); transition: background .2s, transform .2s; }
+.btn:hover { background: var(--blue-dark); transform: translateY(-1px); }
+.btn:disabled { cursor: wait; opacity: .7; transform: none; }
+.status { margin-top: 18px; }
+.msg { display: flex; align-items: center; gap: 9px; padding: 12px 14px; border-radius: 10px; font-size: 13px; }
+.msg::before { font-weight: 700; }
+.msg.error { color: var(--red); background: var(--red-soft); border: 1px solid #fecdca; }
+.msg.error::before { content: '!'; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid currentColor; }
+.msg.loading { color: var(--blue-dark); background: var(--blue-soft); border: 1px solid #cfe0ff; }
+.msg.loading::before { content: '...'; letter-spacing: 1px; }
+.results { margin: 0 auto 72px; }
+.results-heading { margin-bottom: 18px; }
+.results-heading h2 { margin: 0 0 5px; font-family: Manrope, Inter, sans-serif; font-size: 26px; letter-spacing: -.03em; }
+.results-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+.memo { overflow: hidden; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 5px 18px rgba(16,24,40,.04); animation: reveal .25s ease both; }
+.memo-head { display: flex; align-items: center; gap: 12px; padding: 17px 20px; border-bottom: 1px solid var(--line); background: var(--surface-soft); }
+.memo-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--blue-dark); background: #e9f1ff; }
+.memo-head h3 { margin: 0; font-size: 15px; }
+.memo-head p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
+.memo-body { padding: 20px; white-space: pre-wrap; color: #344054; font-size: 14px; line-height: 1.75; }
+.compare-card { margin-top: 24px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.compare-title { padding: 18px 20px; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 700; }
+table.compare { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.compare th, table.compare td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.compare th { color: var(--muted); background: var(--surface-soft); font-size: 11px; font-weight: 600; }
+table.compare tr:last-child td { border-bottom: 0; }
+footer { padding: 28px 20px 40px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 12px; }
+@keyframes reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 700px) {
+  .container { width: min(100% - 28px, 560px); }
+  .site-header { height: 68px; }
+  .nav { gap: 13px; }
+  .nav a { font-size: 12px; }
+  .hero { padding: 48px 0 32px; }
+  .hero p { font-size: 15px; }
+  .app-card { padding: 22px 17px; border-radius: 15px; }
+  .setup-row, .language-row { display: block; }
+  .key-control, .language-row select { width: 100%; margin-top: 14px; }
+  .persona-grid { grid-template-columns: 1fr; }
+  .btn-row { display: block; }
+  .btn { width: 100%; justify-content: center; }
+  table.compare { font-size: 12px; }
+  table.compare th, table.compare td { padding: 11px 10px; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Career Compass home">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      <span><span class="brand-name">Career Compass</span><span class="brand-sub">AI Career Counsellor</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" id="about">
+    <div class="container">
+      <span class="badge">AI-POWERED CAREER GUIDANCE</span>
+      <h1>Get career guidance from multiple perspectives.</h1>
+      <p>Ask one question and compare advice from technical, placement, academic, and entrepreneurship experts.</p>
+    </div>
+  </section>
+  <section class="container" id="how-it-works" aria-label="Career guidance form">
+    <div class="app-card">
+      <div class="setup-row">
+        <div class="setup-copy"><h2>Start with your question</h2><p>Your API key stays in this browser and is never committed to the project.</p></div>
+        <div class="key-control">
+          <label class="helper" for="apiKey">Gemini API key</label>
+          <div class="input-wrap"><input type="password" id="apiKey" placeholder="Paste your Gemini API key" autocomplete="off"><button class="eye-btn" type="button" onclick="toggleKeyVisibility()" id="eyeBtn">SHOW</button></div>
+          <div class="key-status"><span class="dot" id="keyDot"></span><span id="keyStatusText">No key saved on this device yet</span><button class="link-btn" onclick="clearSavedKey()">Clear saved key</button></div>
+        </div>
+      </div>
+      <div class="form-section">
+        <div class="section-heading"><span class="section-number">01</span><h2>What's your career question?</h2><p class="helper">Tell us about your skills, goals, doubts, or career decision.</p></div>
+        <label class="helper" for="question" style="display:none">Career question</label>
+        <textarea id="question" placeholder="Example: I know Python and basic Machine Learning. What should I learn to become an AI Engineer?"></textarea>
+      </div>
+      <div class="form-section">
+        <div class="section-heading"><span class="section-number">02</span><h2>Choose your advisors</h2><p class="helper">Select one or more perspectives to compare different recommendations.</p></div>
+        <div class="persona-grid" id="personaGrid"></div>
+      </div>
+      <div class="form-section">
+        <div class="language-row"><div><span class="section-number">03</span><label for="language">Response language</label></div><select id="language" aria-label="Response language"><option value="Simple English">English</option><option value="Hindi">Hindi</option><option value="Gujarati">Gujarati</option><option value="Simple English mixed with common Hindi words (Hinglish)">Hinglish</option></select></div>
+      </div>
+      <div class="btn-row"><button class="btn" id="askBtn" onclick="handleAsk()">Get Career Advice <span aria-hidden="true">→</span></button></div>
+      <div class="status" id="statusMsg" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="container results" id="results" aria-live="polite"></section>
+</main>
+<footer><div id="about-footer">Career Compass · AI Career Counsellor<br><span>Built with Gemini API</span></div></footer>
+<script>
+const KEY_STORAGE_NAME = "gemini_api_key";
+const keyInput = document.getElementById('apiKey');
+const keyDot = document.getElementById('keyDot');
+const keyStatusText = document.getElementById('keyStatusText');
+function loadSavedKey(){ const saved = localStorage.getItem(KEY_STORAGE_NAME); if(saved){ keyInput.value = saved; keyDot.classList.add('saved'); keyStatusText.textContent = "Key loaded from this device"; } }
+function persistKey(){ const val = keyInput.value.trim(); if(val){ localStorage.setItem(KEY_STORAGE_NAME, val); keyDot.classList.add('saved'); keyStatusText.textContent = "Key saved on this device"; } else { localStorage.removeItem(KEY_STORAGE_NAME); keyDot.classList.remove('saved'); keyStatusText.textContent = "No key saved on this device yet"; } }
+function clearSavedKey(){ localStorage.removeItem(KEY_STORAGE_NAME); keyInput.value = ""; keyDot.classList.remove('saved'); keyStatusText.textContent = "Saved key cleared"; }
+function toggleKeyVisibility(){ const btn = document.getElementById('eyeBtn'); if(keyInput.type === "password"){ keyInput.type = "text"; btn.textContent = "HIDE"; } else { keyInput.type = "password"; btn.textContent = "SHOW"; } }
+keyInput.addEventListener('blur', persistKey); keyInput.addEventListener('change', persistKey); window.addEventListener('DOMContentLoaded', loadSavedKey);
+const PERSONAS = [
+  { id: "technical", color: "#2563eb", icon: "⌘", tag: "Skills & technology", name: "Technical Career Counsellor", short: "Skills, programming, AI/ML, projects and technical career paths.", role: "Senior Technical Career Counsellor specializing in AI, Machine Learning and Software Engineering", audience: "Undergraduate ICT / Computer Science students", context: "The student is asking about technical skills, programming, AI/ML, software development, or project-building for their career.", format: "Recommendation, then Skills to Develop, then Project Suggestions, then a short Career Roadmap", constraints: "Give practical and realistic advice. Do not guarantee jobs or salaries. Avoid unsupported assumptions. Keep it under 160 words." },
+  { id: "hr", color: "#2563eb", icon: "✓", tag: "Employability & placement", name: "HR & Placement Counsellor", short: "Resume, interviews, employability, internships and placements.", role: "Experienced HR & Placement Counsellor who has worked on campus recruitment and hiring", audience: "Final-year students preparing for placements and interviews", context: "The student is asking about resumes, interviews, employability, recruitment process, or placement preparation.", format: "Recommendation, then Key Actions for Resume/Interview, then Employability Tips", constraints: "Be encouraging but honest. Do not guarantee placement outcomes. Keep it under 160 words." },
+  { id: "academic", color: "#2563eb", icon: "▣", tag: "Higher education & research", name: "Academic & Research Counsellor", short: "Higher studies, research, certifications and academic pathways.", role: "Academic & Research Career Counsellor experienced in guiding students toward higher education and research", audience: "Students considering higher studies, research, or certifications", context: "The student is asking about MS, M.Tech, PhD, research opportunities, or academic certifications as a career path.", format: "Recommendation, then Suitable Study Paths, then Preparation Steps (exams, SOPs, research exposure)", constraints: "Be balanced — mention both benefits and challenges of the academic path. Do not guarantee admission. Keep it under 160 words." },
+  { id: "entrepreneur", color: "#2563eb", icon: "↗", tag: "Startups & products", name: "Entrepreneurship Counsellor", short: "Startups, business ideas, freelancing and product opportunities.", role: "Entrepreneurship & Startup Career Counsellor with experience mentoring student founders", audience: "Students exploring startups, freelancing, or building their own products", context: "The student is asking about entrepreneurship, startup ideas, freelancing, or product development as a career direction.", format: "Recommendation, then Key Steps to Validate an Idea, then Skills Needed, then Risks to Consider", constraints: "Be realistic about risk and effort involved. Do not guarantee business success. Keep it under 160 words." }
+];
+const grid = document.getElementById('personaGrid');
+PERSONAS.forEach(p => { const div = document.createElement('label'); div.className = 'persona-option'; div.id = 'opt-' + p.id; div.innerHTML = `<input type="checkbox" value="${p.id}" onchange="toggleOption('${p.id}')"><span class="persona-icon" aria-hidden="true">${p.icon}</span><span><span class="p-tag">${p.tag}</span><span class="p-name">${p.name}</span><span class="p-desc">${p.short}</span></span>`; grid.appendChild(div); });
+function toggleOption(id){ const box = document.querySelector(`#opt-${id} input`); document.getElementById('opt-' + id).classList.toggle('checked', box.checked); }
+function buildPrompt(question, selectedPersonas, language){ let prompt = `You are simulating a multi-persona AI Career Counsellor system.\nA student has asked the following career-related question:\n\n"${question}"\n\nYou must respond AS EACH of the following ${selectedPersonas.length} persona(s) separately.\nFor each persona, strictly follow its Role, Audience, Context, Format and Constraints below.\nRespond in this language for ALL personas: ${language}.\n\nIf the student's question is NOT related to careers, education, jobs, skills, or professional growth in any way, every persona must reply exactly: "I don't know."\n\nReturn your answer STRICTLY as valid JSON (no markdown, no code fences, no extra text) in this exact structure:\n{\n  "responses": [\n    { "personaId": "<id>", "response": "<the persona's full answer as plain text>" }\n  ]\n}\n\nHere are the personas:\n`; selectedPersonas.forEach(p => { prompt += `\n---\nPersona ID: ${p.id}\nRole: ${p.role}\nAudience: ${p.audience}\nContext: ${p.context}\nFormat: ${p.format}\nConstraints: ${p.constraints}\nLanguage: ${language}\n---\n`; }); prompt += `\nRemember: output ONLY the JSON object described above, nothing else.`; return prompt; }
+async function callGemini(apiKey, prompt){ const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${apiKey}`; const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.7 } }) }); if(!res.ok){ const errText = await res.text(); throw new Error(`Gemini API error (${res.status}): ${errText.slice(0,200)}`); } const data = await res.json(); const text = data?.candidates?.[0]?.content?.parts?.[0]?.text; if(!text) throw new Error("Empty response from Gemini API."); return text; }
+function parseGeminiJSON(text){ const cleaned = text.replace(/```json/gi, "").replace(/```/g, "").trim(); try{ return JSON.parse(cleaned); }catch(e){ throw new Error("Could not parse Gemini response as JSON."); } }
+async function handleAsk(){ const statusEl = document.getElementById('statusMsg'); const resultsEl = document.getElementById('results'); const askBtn = document.getElementById('askBtn'); statusEl.innerHTML = ""; resultsEl.innerHTML = ""; const apiKey = document.getElementById('apiKey').value.trim(); const question = document.getElementById('question').value.trim(); const language = document.getElementById('language').value; const selectedIds = Array.from(document.querySelectorAll('.persona-grid input:checked')).map(i => i.value); const selectedPersonas = PERSONAS.filter(p => selectedIds.includes(p.id)); if(!apiKey){ statusEl.innerHTML = `<div class="msg error">Please enter your Gemini API key above.</div>`; return; } if(selectedPersonas.length === 0){ statusEl.innerHTML = `<div class="msg error">Please select at least one advisor.</div>`; return; } if(!question){ statusEl.innerHTML = `<div class="msg error">Please enter your career question.</div>`; return; } persistKey(); askBtn.disabled = true; askBtn.innerHTML = 'Generating advice...'; statusEl.innerHTML = `<div class="msg loading">Generating advice from ${selectedPersonas.length} advisor(s)...</div>`; try{ const prompt = buildPrompt(question, selectedPersonas, language); const rawText = await callGemini(apiKey, prompt); const parsed = parseGeminiJSON(rawText); if(!parsed.responses || !Array.isArray(parsed.responses)){ throw new Error("Unexpected response format from Gemini."); } statusEl.innerHTML = ""; renderResults(parsed.responses, selectedPersonas); }catch(err){ console.error(err); statusEl.innerHTML = `<div class="msg error">We couldn't generate advice right now. Please check your connection or API configuration and try again.</div>`; }finally{ askBtn.disabled = false; askBtn.innerHTML = 'Get Career Advice <span aria-hidden="true">→</span>'; } }
+function renderResults(responses, selectedPersonas){ const resultsEl = document.getElementById('results'); resultsEl.innerHTML = `<div class="results-heading"><h2>Your Career Perspectives</h2><p>Compare recommendations from the advisors you selected.</p></div>`; responses.forEach(r => { const persona = selectedPersonas.find(p => p.id === r.personaId) || {name: r.personaId, icon: "•", tag: "Career guidance"}; const card = document.createElement('article'); card.className = 'memo'; card.innerHTML = `<div class="memo-head"><span class="memo-icon" aria-hidden="true">${persona.icon}</span><div><h3>${persona.name}</h3><p>${persona.tag || 'Career guidance'}</p></div></div><div class="memo-body">${escapeHtml(r.response)}</div>`; resultsEl.appendChild(card); }); if(responses.length > 1){ const compareCard = document.createElement('section'); compareCard.className = 'compare-card'; let rows = responses.map(r => { const persona = selectedPersonas.find(p => p.id === r.personaId) || {name:r.personaId}; const firstLine = r.response.split(/\n|\. /)[0].slice(0, 120); return `<tr><td><strong>${persona.name}</strong></td><td>${escapeHtml(firstLine)}...</td></tr>`; }).join(""); compareCard.innerHTML = `<div class="compare-title">Compare the perspectives</div><table class="compare"><thead><tr><th>Advisor</th><th>Opening recommendation</th></tr></thead><tbody>${rows}</tbody></table>`; resultsEl.appendChild(compareCard); } }
+function escapeHtml(str){ const div = document.createElement('div'); div.innerText = str; return div.innerHTML; }
+</script>
+</body>
+</html>
